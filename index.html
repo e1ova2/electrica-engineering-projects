@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoWatt | Energy Analyzer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071b22;
+  color: white;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #24434a;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #43e6b0;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 45px;
+  animation: fade 1.2s ease;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #43e6b0;
+}
+
+.hero p {
+  color: #b5c9cc;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #102d35;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #28515a;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #43e6b0;
+}
+
+.card h3 {
+  color: #b5c9cc;
+  margin-bottom: 18px;
+}
+
+.value {
+  font-size: 30px;
+  color: #43e6b0;
+  font-weight: bold;
+}
+
+.analyzer {
+  margin-top: 35px;
+  background: #102d35;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.analyzer h2 {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #41616a;
+  border-radius: 10px;
+  background: #071b22;
+  color: white;
+}
+
+button {
+  background: #43e6b0;
+  color: #071b22;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #8affd5;
+}
+
+#result {
+  margin-top: 20px;
+  color: #43e6b0;
+  font-size: 20px;
+}
+
+.chart {
+  margin-top: 35px;
+  background: #102d35;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.bar {
+  height: 20px;
+  background: #43e6b0;
+  border-radius: 20px;
+  margin: 18px 0;
+  animation: grow 1.5s ease;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #91aaae;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow {
+  from { width: 0; }
+}
+
+@media(max-width:600px) {
+  .hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ EcoWatt</div>
+  <div>Energy Intelligence</div>
+</header>
+
+<section class="hero">
+  <h1>Smart <span>Energy</span> Analyzer</h1>
+  <p>Monitor your electricity consumption.
+  Understand your energy usage and build a smarter future.</p>
+</section>
+
+<div class="container">
+
+<section class="dashboard">
+  <div class="card">
+    <h3>⚡ Total Energy</h3>
+    <div class="value" id="energy">0 kWh</div>
+  </div>
+
+  <div class="card">
+    <h3>💰 Estimated Cost</h3>
+    <div class="value" id="cost">0 SAR</div>
+  </div>
+
+  <div class="card">
+    <h3>🌱 Energy Status</h3>
+    <div class="value" id="status">Ready</div>
+  </div>
+</section>
+
+<section class="analyzer">
+  <h2>🔋 Calculate Your Consumption</h2>
+
+  <label>Device Power (Watts)</label>
+  <input type="number" id="power" placeholder="Example: 1500">
+
+  <label>Daily Operating Hours</label>
+  <input type="number" id="hours" placeholder="Example: 5">
+
+  <label>Number of Days</label>
+  <input type="number" id="days" placeholder="Example: 30">
+
+  <button onclick="calculate()">Analyze Energy ⚡</button>
+
+  <div id="result"></div>
+</section>
+
+<section class="chart">
+  <h2>📊 Energy Consumption Overview</h2>
+  <p>Estimated monthly energy usage</p>
+  <div class="bar" style="width:85%"></div>
+  <p>Energy efficiency matters!</p>
+  <div class="bar" style="width:60%"></div>
+  <p>Smart energy management</p>
+  <div class="bar" style="width:40%"></div>
+</section>
+
+</div>
+
+<footer>
+  ⚡ EcoWatt | Electrical Engineering Project
+  <p>Building a sustainable energy future 🌍</p>
+</footer>
+
+<script>
+function calculate() {
+  let power = Number(document.getElementById("power").value);
+  let hours = Number(document.getElementById("hours").value);
+  let days = Number(document.getElementById("days").value);
+
+  if (power <= 0 || hours <= 0 || days <= 0 ||
+      hours > 24 || !Number.isFinite(power + hours + days)) {
+    document.getElementById("result").innerText =
+      "Please enter valid values.";
+    return;
+  }
+
+  let energy = (power * hours * days) / 1000;
+  let cost = energy * 0.18;
+
+  document.getElementById("energy").innerText =
+    energy.toFixed(2) + " kWh";
+
+  document.getElementById("cost").innerText =
+    cost.toFixed(2) + " SAR";
+
+  document.getElementById("status").innerText =
+    energy > 100 ? "High Usage" : "Good";
+
+  document.getElementById("result").innerText =
+    "Your total consumption is " + energy.toFixed(2) +
+    " kWh. Estimated cost: " + cost.toFixed(2) + " SAR";
+}
+</script>
+
+</body>
+</html>
