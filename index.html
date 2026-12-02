@@ -4,477 +4,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoWatt | Smart Energy Dashboard</title>
-
+<title>EcoWatt | Smart Energy Analyzer</title>
 <style>
 :root {
-  --bg: #071510;
-  --panel: #10251c;
-  --green: #54f0a3;
-  --muted: #a3b9aa;
-  --border: #254635;
+  --bg:#071d18;
+  --panel:#10382d;
+  --green:#55e6a5;
+  --text:#f2fff8;
+  --muted:#b8d4c8;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+* { box-sizing:border-box; }
 body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: white;
-  min-height: 100vh;
+  margin:0;
+  background:radial-gradient(circle at top right,#174b3b,#071d18 60%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 7%;
-  border-bottom: 1px solid var(--border);
+.wrap { width:min(1100px,92%); margin:auto; padding:35px 0; }
+header { margin-bottom:28px; }
+.brand { font-size:40px; font-weight:bold; }
+.brand span { color:var(--green); }
+.subtitle { color:var(--muted); margin-top:8px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
 }
-
-.logo {
-  color: var(--green);
-  font-size: 27px;
-  font-weight: bold;
+.card,.panel {
+  background:linear-gradient(145deg,#164637,#0c3026);
+  border:1px solid #ffffff20;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 10px 30px #0003;
 }
-
-.status {
-  color: var(--green);
-  font-size: 13px;
+.label { color:var(--muted); }
+.value {
+  color:var(--green);
+  font-size:30px;
+  font-weight:bold;
+  margin:12px 0;
 }
-
-.hero {
-  padding: 65px 20px 40px;
-  text-align: center;
-  animation: appear 1s ease;
-}
-
-.hero .tag {
-  color: var(--green);
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-size: clamp(32px, 6vw, 54px);
-  margin-bottom: 15px;
-}
-
-.hero h1 span {
-  color: var(--green);
-}
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-  padding-bottom: 50px;
-}
-
-.section-title {
-  margin: 30px 0 18px;
-  font-size: 20px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: linear-gradient(145deg, #153326, #10251c);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 25px;
-  transition: .3s;
-  animation: appear .8s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--green);
-}
-
-.card-icon {
-  font-size: 27px;
-  margin-bottom: 18px;
-}
-
-.card-label {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.card-value {
-  font-size: 29px;
-  color: var(--green);
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-.card small {
-  display: block;
-  color: var(--muted);
-  margin-top: 9px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 28px;
-  margin-top: 25px;
-}
-
-.panel h2 {
-  margin-bottom: 22px;
-  font-size: 21px;
-}
-
+.panel { margin-top:22px; }
+.panel h2 { margin-top:0; }
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-
 label {
-  display: block;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 9px;
+  display:block;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:8px;
 }
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  background: #071510;
-  border: 1px solid #365b44;
-  border-radius: 10px;
-  color: white;
-  font-size: 15px;
-  outline: none;
+input,select {
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #ffffff30;
+  background:#09271f;
+  color:white;
+  font-size:15px;
 }
-
-input:focus, select:focus {
-  border-color: var(--green);
-}
-
 button {
-  background: var(--green);
-  color: #071510;
-  border: none;
-  border-radius: 11px;
-  padding: 15px 24px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 22px;
+  margin-top:20px;
+  padding:14px 22px;
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:#073024;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 20px #54f0a355;
+button:hover { filter:brightness(1.1); }
+.message { margin-top:15px; color:#ffaaaa; }
+.success { color:var(--green); }
+.analytics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
 }
-
-#result {
-  color: var(--green);
-  margin-top: 20px;
-  line-height: 1.9;
+.bar-row { margin:18px 0; }
+.bar-head {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
 }
-
-.chart-row {
-  margin: 23px 0;
-}
-
-.chart-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .track {
-  background: #071510;
-  height: 13px;
-  border-radius: 20px;
-  overflow: hidden;
+  height:12px;
+  background:#ffffff20;
+  border-radius:20px;
+  overflow:hidden;
 }
-
-.bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #36b979, #78ffc0);
-  border-radius: 20px;
-  transition: width 1s ease;
+.fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#36c987,#9bf3c8);
+  transition:width .6s;
 }
-
-.device-display {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: #071510;
-  padding: 18px;
-  border-radius: 13px;
-  margin-top: 20px;
+.tip {
+  background:#55e6a515;
+  padding:18px;
+  border-radius:13px;
+  line-height:1.7;
 }
-
-.device-icon {
-  font-size: 36px;
-}
-
-.device-display p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-.note {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 18px;
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  line-height: 2;
-}
-
-footer span {
-  color: var(--green);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media(max-width:600px) {
-  header {
-    padding: 20px;
-  }
-  .container {
-    width: 92%;
-  }
-  .panel {
-    padding: 20px;
-  }
+.note { color:var(--muted); font-size:12px; margin-top:15px; }
+footer { text-align:center; color:var(--muted); padding:30px; }
+@media(max-width:750px) {
+  .stats,.form-grid,.analytics { grid-template-columns:1fr; }
+  .brand { font-size:32px; }
 }
 </style>
 </head>
 
 <body>
+<main class="wrap">
 
 <header>
-  <div class="logo">⚡ EcoWatt</div>
-  <div class="status">● ENERGY ANALYZER</div>
+  <div class="brand">⚡ Eco<span>Watt</span></div>
+  <div class="subtitle">Smart Energy Analyzer | Electrical Engineering Project</div>
 </header>
 
-<section class="hero">
-  <div class="tag">SMART ENERGY TECHNOLOGY</div>
-  <h1>Power Your Future with <span>EcoWatt</span></h1>
-  <p>
-    Discover your energy consumption.
-    Analyze your usage. Build a sustainable future.
-  </p>
-</section>
-
-<main class="container">
-
-<h2 class="section-title">Your Energy Overview</h2>
-
-<section class="cards">
-
+<section class="stats">
   <div class="card">
-    <div class="card-icon">⚡</div>
-    <div class="card-label">Daily Consumption</div>
-    <div class="card-value" id="daily">0 kWh</div>
+    <div class="label">⚡ Daily Consumption</div>
+    <div class="value" id="daily">0.00 kWh</div>
     <small>Estimated per day</small>
   </div>
-
   <div class="card">
-    <div class="card-icon">🔋</div>
-    <div class="card-label">Monthly Consumption</div>
-    <div class="card-value" id="monthly">0 kWh</div>
-    <small>Total energy used</small>
+    <div class="label">🔋 Total Consumption</div>
+    <div class="value" id="monthly">0.00 kWh</div>
+    <small id="periodHint">For selected days</small>
   </div>
-
   <div class="card">
-    <div class="card-icon">💰</div>
-    <div class="card-label">Estimated Cost</div>
-    <div class="card-value" id="cost">0 SAR</div>
+    <div class="label">💰 Estimated Cost</div>
+    <div class="value" id="cost">0.00 SAR</div>
     <small>Based on entered tariff</small>
   </div>
-
 </section>
 
 <section class="panel">
+  <h2>🛠 Energy Consumption Calculator</h2>
 
-<h2>🔌 Energy Consumption Calculator</h2>
+  <form id="energyForm" novalidate>
+    <div class="form-grid">
 
-<div class="form-grid">
+      <div>
+        <label for="device">Device Name</label>
+        <input id="device" type="text" placeholder="Example: Air Conditioner">
+      </div>
 
-  <div>
-    <label>Device Name</label>
-    <input id="device" type="text" placeholder="Example: Air Conditioner">
+      <div>
+        <label for="deviceType">Device Type</label>
+        <select id="deviceType">
+          <option value="Air Conditioner">❄️ Air Conditioner</option>
+          <option value="Lighting">💡 Lighting</option>
+          <option value="Television">📺 Television</option>
+          <option value="Refrigerator">🧊 Refrigerator</option>
+          <option value="Computer">💻 Computer</option>
+          <option value="Other Device" selected>🔌 Other Device</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="power">Power (Watts)</label>
+        <input id="power" type="number" min="0.01" step="any" placeholder="1500">
+      </div>
+
+      <div>
+        <label for="hours">Operating Hours Per Day</label>
+        <input id="hours" type="number" min="0.01" max="24" step="any" placeholder="5">
+      </div>
+
+      <div>
+        <label for="days">Number of Days</label>
+        <input id="days" type="number" min="1" step="1" placeholder="30">
+      </div>
+
+      <div>
+        <label for="tariff">Electricity Tariff (SAR/kWh)</label>
+        <input id="tariff" type="number" min="0" step="any" value="0.18">
+      </div>
+
+    </div>
+
+    <button type="submit">Analyze My Energy ⚡</button>
+    <div id="message" class="message" role="status"></div>
+  </form>
+
+  <div class="note">
+    The default tariff is illustrative. Enter your applicable tariff for a more accurate estimate. Actual bills may include additional charges and taxes.
   </div>
-
-  <div>
-    <label>Device Type</label>
-    <select id="deviceType">
-      <option value="❄️">Air Conditioner</option>
-      <option value="💡">Lighting</option>
-      <option value="📺">Television</option>
-      <option value="🧊">Refrigerator</option>
-      <option value="🖥️">Computer</option>
-      <option value="🔌">Other Device</option>
-    </select>
-  </div>
-
-  <div>
-    <label>Power (Watts)</label>
-    <input id="power" type="number" min="0" placeholder="1500">
-  </div>
-
-  <div>
-    <label>Operating Hours Per Day</label>
-    <input id="hours" type="number" min="0" max="24" step="0.5" placeholder="5">
-  </div>
-
-  <div>
-    <label>Number of Days</label>
-    <input id="days" type="number" min="1" placeholder="30">
-  </div>
-
-  <div>
-    <label>Electricity Tariff (SAR/kWh)</label>
-    <input id="tariff" type="number" min="0" step="0.01" value="0.18">
-  </div>
-
-</div>
-
-<button onclick="calculate()">Analyze My Energy ⚡</button>
-
-<div id="result"></div>
-
-<div class="device-display" id="deviceDisplay" style="display:none">
-  <div class="device-icon" id="deviceIcon">⚡</div>
-  <div>
-    <strong id="deviceName">Device</strong>
-    <p>Energy analysis completed successfully</p>
-  </div>
-</div>
-
-<p class="note">
-  Note: The default tariff is an illustrative value.
-  Enter your applicable electricity tariff for a more accurate estimate.
-  Actual bills may include additional charges and taxes.
-</p>
-
 </section>
 
 <section class="panel">
+  <h2>📊 Consumption Analytics</h2>
 
-<h2>📊 Consumption Analytics</h2>
-<p class="note">Your estimated energy consumption over different periods.</p>
-
-<div class="chart-row">
-  <div class="chart-info">
-    <span>Daily Energy</span>
-    <strong id="dailyLabel">0 kWh</strong>
-  </div>
-  <div class="track"><div class="bar" id="dailyBar"></div></div>
-</div>
-
-<div class="chart-row">
-  <div class="chart-info">
-    <span>Weekly Energy</span>
-    <strong id="weeklyLabel">0 kWh</strong>
-  </div>
-  <div class="track"><div class="bar" id="weeklyBar"></div></div>
-</div>
-
-<div class="chart-row">
-  <div class="chart-info">
-    <span>Monthly Energy</span>
-    <strong id="monthlyLabel">0 kWh</strong>
-  </div>
-  <div class="track"><div class="bar" id="monthlyBar"></div></div>
-</div>
-
-</section>
-
-<section class="panel">
-  <h2>🌱 Smart Energy Tips</h2>
-  <div class="device-display">
-    <div class="device-icon">💡</div>
+  <div class="analytics">
     <div>
-      <strong>Use energy-efficient lighting</strong>
-      <p>LED lighting can help reduce electricity consumption.</p>
+      <div class="bar-row">
+        <div class="bar-head">
+          <span>Daily Energy</span>
+          <strong id="dailyLabel">0.00 kWh</strong>
+        </div>
+        <div class="track"><div class="fill" id="dailyBar"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-head">
+          <span>Weekly Estimate</span>
+          <strong id="weeklyLabel">0.00 kWh</strong>
+        </div>
+        <div class="track"><div class="fill" id="weeklyBar"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-head">
+          <span>Selected Period</span>
+          <strong id="periodLabel">0.00 kWh</strong>
+        </div>
+        <div class="track"><div class="fill" id="periodBar"></div></div>
+      </div>
     </div>
-  </div>
 
-  <div class="device-display">
-    <div class="device-icon">❄️</div>
-    <div>
-      <strong>Optimize air conditioning</strong>
-      <p>Choose an appropriate thermostat setting and maintain your filters.</p>
-    </div>
-  </div>
-
-  <div class="device-display">
-    <div class="device-icon">🔌</div>
-    <div>
-      <strong>Monitor unused devices</strong>
-      <p>Switch off devices when they are not needed.</p>
+    <div class="tip">
+      <strong>💡 Energy Saving Tip</strong>
+      <p id="tipText">Enter your device details to receive an energy-saving tip.</p>
+      <p id="deviceSummary">Your device analysis will appear here.</p>
     </div>
   </div>
 </section>
+
+<footer>
+  ⚡ EcoWatt | Building a Sustainable Energy Future 🌍
+</footer>
 
 </main>
 
-<footer>
-  <span>⚡ EcoWatt</span> | Smart Energy Analyzer
-  <p>Electrical Engineering Project</p>
-  <p>Building a Sustainable Energy Future 🌍</p>
-</footer>
-
 <script>
+"use strict";
 
-function calculate() {
+const form = document.getElementById("energyForm");
+const message = document.getElementById("message");
 
-  const device = document.getElementById("device").value.trim();
-  const power = Number(document.getElementById("power").value);
-  const hours = Number(document.getElementById("hours").value);
-  const days = Number(document.getElementById("days").value);
-  const tariff = Number(document.getElementById("tariff").value);
+function getValue(id) {
+  return document.getElementById(id).value.trim();
+}
 
-  const result = document.getElementById("result");
+function format(number) {
+  return number.toLocaleString("en-US", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function updateBar(id,value,max) {
+  const percentage = max > 0 ? (value / max) * 100 : 0;
+  document.getElementById(id).style.width =
+    Math.min(100,percentage) + "%";
+}
+
+form.addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  message.className = "message";
+  message.textContent = "";
+
+  const device = getValue("device");
+  const deviceType = getValue("deviceType");
+
+  const powerText = getValue("power");
+  const hoursText = getValue("hours");
+  const daysText = getValue("days");
+  const tariffText = getValue("tariff");
 
   if (
-    !device ||
+    device === "" ||
+    powerText === "" ||
+    hoursText === "" ||
+    daysText === "" ||
+    tariffText === ""
+  ) {
+    message.textContent = "Please complete all fields.";
+    return;
+  }
+
+  const power = Number(powerText);
+  const hours = Number(hoursText);
+  const days = Number(daysText);
+  const tariff = Number(tariffText);
+
+  if (
     !Number.isFinite(power) ||
     !Number.isFinite(hours) ||
     !Number.isFinite(days) ||
@@ -482,61 +304,65 @@ function calculate() {
     power <= 0 ||
     hours <= 0 ||
     hours > 24 ||
-    days <= 0 ||
+    days < 1 ||
+    !Number.isInteger(days) ||
     tariff < 0
   ) {
-    result.innerText = "Please enter valid values in all fields.";
+    message.textContent =
+      "Please enter valid values. Power must be positive, hours 0-24, days a whole number, and tariff zero or more.";
     return;
   }
 
-  const dailyEnergy = power * hours / 1000;
+  const dailyEnergy = (power * hours) / 1000;
   const weeklyEnergy = dailyEnergy * 7;
-  const monthlyEnergy = dailyEnergy * days;
-  const totalCost = monthlyEnergy * tariff;
+  const periodEnergy = dailyEnergy * days;
+  const totalCost = periodEnergy * tariff;
 
-  document.getElementById("daily").innerText =
-    dailyEnergy.toFixed(2) + " kWh";
+  document.getElementById("daily").textContent =
+    format(dailyEnergy) + " kWh";
 
-  document.getElementById("monthly").innerText =
-    monthlyEnergy.toFixed(2) + " kWh";
+  document.getElementById("monthly").textContent =
+    format(periodEnergy) + " kWh";
 
-  document.getElementById("cost").innerText =
-    totalCost.toFixed(2) + " SAR";
+  document.getElementById("cost").textContent =
+    format(totalCost) + " SAR";
 
-  document.getElementById("dailyLabel").innerText =
-    dailyEnergy.toFixed(2) + " kWh";
+  document.getElementById("periodHint").textContent =
+    "For " + days + (days === 1 ? " day" : " days");
 
-  document.getElementById("weeklyLabel").innerText =
-    weeklyEnergy.toFixed(2) + " kWh";
+  document.getElementById("dailyLabel").textContent =
+    format(dailyEnergy) + " kWh";
 
-  document.getElementById("monthlyLabel").innerText =
-    monthlyEnergy.toFixed(2) + " kWh";
+  document.getElementById("weeklyLabel").textContent =
+    format(weeklyEnergy) + " kWh";
 
-  const maximum = Math.max(dailyEnergy, weeklyEnergy, monthlyEnergy);
+  document.getElementById("periodLabel").textContent =
+    format(periodEnergy) + " kWh";
 
-  document.getElementById("dailyBar").style.width =
-    (dailyEnergy / maximum * 100) + "%";
+  const maximum = Math.max(
+    dailyEnergy,
+    weeklyEnergy,
+    periodEnergy,
+    0.01
+  );
 
-  document.getElementById("weeklyBar").style.width =
-    (weeklyEnergy / maximum * 100) + "%";
+  updateBar("dailyBar",dailyEnergy,maximum);
+  updateBar("weeklyBar",weeklyEnergy,maximum);
+  updateBar("periodBar",periodEnergy,maximum);
 
-  document.getElementById("monthlyBar").style.width =
-    (monthlyEnergy / maximum * 100) + "%";
+  document.getElementById("tipText").textContent =
+    dailyEnergy >= 5
+    ? "Your entered scenario uses a relatively high amount of energy. Try reducing operating hours when possible."
+    : "Switch off devices when they are not needed and avoid unnecessary standby use.";
 
-  document.getElementById("deviceIcon").innerText =
-    document.getElementById("deviceType").value;
+  document.getElementById("deviceSummary").textContent =
+    device + " (" + deviceType + "): " +
+    format(power) + " W, used " +
+    format(hours) + " hours per day.";
 
-  document.getElementById("deviceName").innerText = device;
-
-  document.getElementById("deviceDisplay").style.display = "flex";
-
-  result.innerHTML =
-    "✓ Analysis completed successfully!<br>" +
-    "Total Energy: " + monthlyEnergy.toFixed(2) + " kWh<br>" +
-    "Estimated Cost: " + totalCost.toFixed(2) + " SAR";
-
-}
-
+  message.className = "message success";
+  message.textContent = "Analysis completed successfully!";
+});
 </script>
 
 </body>
